@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f0e8">
+<title>马场交友测试｜谁是你的最佳搭子？</title>
+<style>
+:root{--bg:#f5f0e8;--paper:#fffdf8;--ink:#272a2b;--muted:#77766f;--line:#e7dfd2;--green:#557b68;--green2:#e6eee8;--orange:#c77b50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:700px;margin:auto;padding:24px 18px 48px}.hero{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 4px 24px;margin-bottom:18px;position:relative;overflow:hidden}
+.kicker{color:var(--muted);font-size:11px;letter-spacing:.08em;font-weight:600}.hero h1{font-size:clamp(27px,5vw,36px);line-height:1.35;margin:8px 0;font-weight:700}.hero p{color:var(--muted);margin:8px 0 0;font-size:14px}.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}.pill{background:transparent;color:var(--muted);padding:3px 9px;border:1px solid var(--line);border-radius:4px;font-size:11px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px;margin:14px 0}.topline{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.bar{height:7px;background:#eee8dd;border-radius:99px;overflow:hidden;margin:12px 0 22px}.bar span{display:block;height:100%;background:var(--green);width:0;transition:.2s}
+h2{font-size:20px;line-height:1.45;margin:0 0 18px}.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);padding:12px 13px;border-radius:6px;margin:8px 0;cursor:pointer;transition:.12s;background:#fff}.opt:hover{border-color:#9bb3a2}.opt.selected{background:var(--green2);border-color:var(--green);}.letter{flex:none;width:25px;height:25px;border-radius:50%;background:#f0ece4;display:grid;place-items:center;font-weight:700;font-size:12px;color:#555}.selected .letter{background:var(--green);color:white}
+.actions{display:flex;gap:10px;justify-content:space-between;margin-top:20px}.btn{border:0;border-radius:6px;padding:11px 17px;font-size:14px;font-weight:650;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#eee8dd;color:#514f49}.btn:disabled{opacity:.4;cursor:not-allowed}.hidden{display:none!important}.note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.7}
+.result-head{text-align:center;padding:10px 0 20px}.result-head .big{font-size:54px;font-weight:800;color:var(--green);line-height:1}.rank{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.rank:last-child{border:0}.num{width:26px;color:var(--muted);font-weight:700}.name{font-weight:750;min-width:68px}.meter{height:8px;background:#eee8dd;border-radius:99px;overflow:hidden;flex:1}.meter span{display:block;height:100%;background:var(--green)}.pct{width:55px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.desc{color:var(--muted);font-size:13px;margin-top:4px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 0;border-top:1px solid var(--line);letter-spacing:.04em}
+@media(max-width:520px){.wrap{padding:14px 11px 40px}.hero{padding:24px 20px}.card{padding:18px 15px}.rank{gap:8px}.name{min-width:60px}}
+</style></head>
+<body><main class="wrap">
+<section class="hero">
+<div class="kicker">HORSE FARM · FRIENDSHIP MATCH</div>
+<h1>谁是你的马场<br>最佳好友？</h1>
+<p>选出你真实的相处偏好，看看18位马场成员里，谁最适合成为你的固定搭子。</p>
+<div class="pills"><span class="pill">12道情景题</span><span class="pill">18位匹配对象</span><span class="pill">约3分钟</span></div>
+</section>
+<section id="intro" class="card">
+<h2>开始之前</h2>
+<p>每题选一个最符合你真实想法的答案，没有标准答案。答完后看看最适合你的三位马场好友。</p>
+<p class="note">说明：结果仅供娱乐，不代表现实中成为朋友的概率。</p>
+<button class="btn primary" id="start">开始测试</button>
+</section>
+<section id="quiz" class="card hidden">
+<div class="topline"><span id="step">第1题 / 12</span><span id="dimension">主动邀约</span></div>
+<div class="bar"><span id="progress"></span></div>
+<h2 id="question"></h2><div id="options"></div>
+<div class="actions"><button class="btn secondary" id="prev">上一题</button><button class="btn primary" id="next" disabled>下一题</button></div>
+</section>
+<section id="results" class="card hidden">
+<div class="result-head"><div class="kicker">YOUR MATCH RESULTS</div><h2>最适合你的3位马场好友</h2><div class="big" id="topPct">--%</div><strong id="topName"></strong><div class="desc">看看你们相处时，哪些地方刚好能互相补上</div></div>
+<div id="ranking"></div><p class="note"></p>
+<p class="note">结果仅供娱乐，不代表现实中成为朋友的概率。</p>
+<div class="actions"><button class="btn secondary" id="retry">重新测试</button><button class="btn primary" id="share">复制结果分享文案</button></div>
+<div class="note" id="shareNote"></div>
+</section>
+<footer>马场交友测试</footer>
+</main>
+<script>
+const questions=[
+["好不容易到了周末，你朋友突然发消息约你，你更希望他怎么说？",["想找你出来吃个饭","走！今天出去玩，我都安排好了","晚上打游戏吗？缺个人","你先看看你有没有空，我不急"],"主动邀约"],
+["跟一群不太熟的人出去玩，你希望朋友怎么做？",["把我带进大家的话题里，别让我干坐着","先陪我聊会儿，熟了我自己就能接上","不用特意照顾我，我自己找话题","先跟我说说谁是谁，免得我认错人"],"陌生环境"],
+["今天心情特别差，朋友来找你，你希望他怎么哄你？",["走，先去吃点好吃的，别闷着了","咋啦？你想说的话就跟我讲讲","谁惹你不开心了？我替你骂他","不想说就不说，我在这儿陪你"],"情绪陪伴"],
+["和朋友打游戏，连输好几把，你最希望朋友是什么反应？",["笑死，再来一把，我就不信了","别急，我带你赢回来","没事，输就输了，换个游戏继续玩","先复盘一下，刚才到底哪里出了问题"],"游戏默契"],
+["一群朋友出去玩，大家都不知道接下来干什么，你更喜欢谁来带节奏？",["有人直接站出来安排，告诉大家接下来去哪","大家一起商量，谁有想法就听谁的","有人负责活跃气氛，去哪都能玩起来","不用特意安排，大家想干什么就干什么"],"集体活动"],
+["朋友经常拿你开玩笑，哪种相处方式你比较能接受？",["越损越好，我也会损回去","偶尔开玩笑就行，别太过分","熟人面前可以闹，但别在外人面前让我难堪","我更喜欢认真聊天，不太爱互损"],"玩笑边界"],
+["约好见面了，对方临时说来不了，你最在意哪一点？",["至少提前告诉我，别让我白等","如果真有急事，我能理解，不用特意解释太多","如果经常这样，我就不约了","没关系，下次有机会再见"],"守约观念"],
+["朋友突然遇到麻烦，找你帮忙，你一般会怎么做？",["先过去陪他，别让他一个人面对","赶紧帮他想办法，把问题解决了","先听他把事情说完，弄清楚到底怎么回事","给他出出主意，剩下的让他自己处理"],"实际帮助"],
+["你和朋友对一件事情意见不一样，最后会怎么处理？",["当场说清楚，谁有道理听谁的","把各自的理由讲明白，看看能不能找到折中的办法","懒得争，没必要什么都争个输赢","实在聊不拢就先放着，不影响平时相处就行"],"意见冲突"],
+["突然心血来潮，想半夜出发去看日出，你希望朋友怎么回应？",["马上答应，陪我一起疯","嘴上吐槽，最后还是陪我去","先问清楚怎么去、安不安全，再考虑要不要出发","觉得太折腾了，想办法劝我换个时间"],"临时计划"],
+["你和一个朋友已经很久没联系了，你觉得什么状态最舒服？",["最好每天都有联系，什么事情都能分享","不用每天聊，但偶尔会主动问问对方最近怎么样","平时各忙各的，约出来见面还是很熟","不需要刻意维持联系，有事情再找对方就行"],"联系频率"],
+["如果在马场找个固定搭子，你最希望对方是什么样的？",["每天都有新点子，能带我到处玩","平时不一定天天聊天，但有事喊他能出现","能一起打游戏、互损，玩什么都不无聊","兴趣爱好合得来，随便聊什么都有话说"],"长期搭子"]
+];
+// Per-question preferred answer indices are provisional hypothesis scores, not verified personality facts.
+const people=[
+["拖米",[1,0,0,1,0,1,0,1,1,2,2,1],"你偏好有人主动把大家聚起来，而拖米更像是会张罗活动、把不同朋友串在一起的人。和他相处时，你不用总想着怎么融入；你也能给他的安排一些回应，让热闹不只是他一个人在撑场。"],
+["BLUE",[0,2,2,3,1,2,0,1,0,2,2,3],"你希望朋友做事有主见、遇到问题能拿主意，BLUE这类比较直接的相处方式可能让你省去很多猜测。你带来的包容和商量空间，则能让直接的表达不至于变成硬碰硬。"],
+["落幕",[3,1,3,0,3,0,3,2,3,1,2,2],"你不需要朋友时时找话题，更在意熟起来之后能不能自然相处。落幕偏松弛的熟人互动风格，可能让你们即使各忙各的，见面也不必重新热场。"],
+["762",[2,0,1,0,2,0,0,3,0,0,0,2],"你想要一起玩时有劲头、输赢之外也能找到乐趣的搭子。762偏有竞争感和表现力的互动，可能把游戏气氛带起来；你对分寸和稳定的要求，也能让玩闹有个舒服的边界。"],
+["小乐",[0,0,0,0,2,0,0,0,1,1,1,2],"你喜欢生活里有点新鲜感，也希望朋友能接住你的情绪。小乐偏活泼的互动方式可能让日常不容易冷场，而你对相处分寸的在意，能让热闹保持在双方都舒服的范围内。"],
+["小风",[0,1,0,2,2,1,1,2,1,0,2,3],"你喜欢有人约你做点具体的事，也不要求时时黏在一起。小风偏向参与活动、分享生活的相处感，可能和你形成一种轻松的搭配：有空就一起出去，忙的时候也各自生活。"],
+["王阿姨",[0,2,2,3,1,3,0,3,0,2,2,3],"你希望沟通别绕弯，也不喜欢把小分歧拖成心结。王阿姨偏直接的表达方式可能让彼此更容易把话说开；你需要留意的是，直接和体贴之间仍要给对方留一点余地。"],
+["小角色",[3,2,3,2,1,2,1,2,3,2,2,3],"你愿意认识新朋友，但不希望每次都由自己撑起社交。小角色如果在共同活动中能自然参与，你们可能从一起玩、一起聊慢慢熟起来；你也能给彼此保留做自己的空间。"],
+["冲酱",[3,1,3,1,3,2,2,2,3,1,2,2],"你喜欢熟了之后不用太客套，也希望相处有共同的事可做。冲酱的熟人互动感可能让你们从一起玩开始建立默契；你比较明确的边界，也能帮助关系保持舒服、不勉强。"],
+["开鑫",[1,0,0,1,0,1,0,0,1,0,1,1],"你希望朋友关键时刻能出现，也喜欢偶尔说走就走。开鑫偏行动派的相处方式，可能补上你不想一个人张罗的部分；你对计划和承诺的重视，则能让两个人的行动更稳当。"],
+["特特",[2,2,3,0,2,0,2,3,2,0,3,2],"你偶尔想打破日常、做点不按计划的事，特特偏跳脱的互动可能给你带来新鲜感。你对安全和边界的考虑，可以帮这段友情把“好玩”落到真正可行的安排上。"],
+["雪碧",[2,2,2,2,2,2,2,2,2,2,2,3],"你看重共同兴趣，也希望相处不用刻意找话题。雪碧目前可确认的互动线索还不够多，因此这组匹配更像是一个待探索的可能：如果你们刚好有共同爱好，关系或许能从一起做喜欢的事开始。"],
+["隐者",[3,2,3,3,3,2,2,2,1,2,3,3],"你既希望朋友有自己的想法，也不想每件事都争个输赢。隐者目前的策略型形象只能作为很初步的参考；如果他在日常相处中也愿意听取不同意见，你们可能形成一个能讨论、也能各自独立的组合。"],
+["狗狗",[0,1,0,2,2,2,0,0,2,1,1,1],"你希望关键时刻有人站在自己这边，狗狗偏真诚、愿意表达亲近的互动可能让你感到关系比较直接。你给对方稳定的回应，也能让这种陪伴不只停留在一时热情。"],
+["李知恩",[0,0,2,0,2,0,1,2,0,1,0,2],"你喜欢有趣的聊天，但不希望玩笑越过界。李知恩偏活跃、会用语言拉近距离的风格可能让相处很有来有回；你清楚表达自己的接受范围，能让互损保持在好玩的程度。"],
+["虔诚",[2,2,2,1,2,2,2,2,2,2,2,2],"你看重一起做事时的配合感，虔诚的竞技经历可以成为你们聊游戏、聊团队协作的共同话题。不过职业表现不能代表日常性格，真正合不合拍还要看生活里的互动。"],
+["路西法",[3,2,2,3,2,2,2,1,1,2,3,2],"你希望朋友能认真听你说，也能在需要时给出自己的看法。路西法偏观察、分析的互动方式可能带来不同视角；你则可以让交流不只停留在评价，也多一些轻松的共同体验。"],
+["顾兴",[2,2,2,1,2,2,2,2,2,0,2,2],"你喜欢有共同兴趣、一起玩起来不费劲的朋友。顾兴目前比较明确的线索集中在兴趣和游戏互动上，可能适合从共同活动开始熟悉；至于能否成为长期依靠，还需要更多相处来验证。"]
+];
+let answers=Array(12).fill(null),idx=0;
+const $=id=>document.getElementById(id);
+function render(){let q=questions[idx];$("step").textContent=`第${idx+1}题 / 12`;$("dimension").textContent=q[2];$("question").textContent=q[0];$("progress").style.width=((idx+1)/12*100)+"%";$("options").innerHTML=q[1].map((v,i)=>`<div class="opt ${answers[idx]===i?'selected':''}" data-i="${i}"><span class="letter">${"ABCD"[i]}</span><span>${v}</span></div>`).join("");document.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{answers[idx]=+el.dataset.i;render()});$("prev").disabled=idx===0;$("next").textContent=idx===11?"查看匹配结果":"下一题";$("next").disabled=answers[idx]===null;}
+function show(id){["intro","quiz","results"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+$("start").onclick=()=>{show("quiz");render()};
+$("prev").onclick=()=>{if(idx>0){idx--;render()}};
+$("next").onclick=()=>{if(answers[idx]===null)return;if(idx<11){idx++;render()}else result()};
+function result(){
+const scored=people.map(([name,prefs,desc])=>{let sum=0;for(let i=0;i<12;i++){let d=Math.abs(answers[i]-prefs[i]);sum+=1-d/3;}let pct=Math.round((sum/12)*1000)/10;return{name,pct,desc}}).sort((a,b)=>b.pct-a.pct);
+$("topPct").textContent=scored[0].pct.toFixed(1)+"%";$("topName").textContent=scored[0].name;
+$("ranking").innerHTML=scored.slice(0,3).map((p,i)=>`<div class="rank"><div class="num">${String(i+1).padStart(2,"0")}</div><div class="name">${p.name}<div class="desc">${p.desc}</div></div><div class="meter"><span style="width:${p.pct}%"></span></div><div class="pct">${p.pct.toFixed(1)}%</div></div>`).join("");
+const shareData={a:answers};location.hash=btoa(unescape(encodeURIComponent(JSON.stringify(shareData))));show("results");
+}
+$("retry").onclick=()=>{answers=Array(12).fill(null);idx=0;history.replaceState(null,"",location.pathname+location.search);show("intro")};
+$("share").onclick=async()=>{let sorted=people.map(([name,prefs])=>({name,pct:Math.round((prefs.reduce((s,p,i)=>s+(1-Math.abs(answers[i]-p)/3),0)/12)*1000)/10})).sort((a,b)=>b.pct-a.pct);let msg="我的马场交友测试结果："+sorted.slice(0,3).map((x,i)=>`${i+1}.${x.name} ${x.pct}%`).join("；")+"\n来测测你的马场最佳好友！";try{await navigator.clipboard.writeText(msg);$("shareNote").textContent="结果文案已复制，可以发给朋友。"}catch(e){$("shareNote").textContent=msg}};
+</script></body></html>
